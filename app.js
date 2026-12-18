@@ -134,7 +134,7 @@
 
   // ------------------------------------------------------------ sidebar
   function renderAssignments() {
-    var el = $('#tab-assignments'), html = '<div class="note">' + window.AUDIT_NOTE + '</div><p></p>';
+    var el = $('#tab-assignments'), html = '';
     window.ASSIGNMENTS.forEach(function (a) {
       html += '<details class="asg"' + (a.id === 1 ? ' open' : '') + '><summary>Assignment ' + a.id + ': ' + esc(a.title) + '</summary><div class="body">';
       html += a.concepts.map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('');

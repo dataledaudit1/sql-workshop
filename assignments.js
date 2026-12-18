@@ -53,4 +53,3 @@ window.ASSIGNMENTS = [
     starters: [['Payments per scheme', 'SELECT scheme_id, COUNT(*) AS payments, SUM(benefit_amount) AS total\nFROM scheme_payment\nGROUP BY scheme_id\nORDER BY scheme_id']]
   }
 ];
-window.AUDIT_NOTE = 'Everything you find is an <b>audit flag that needs verification</b>, not proof of fraud. A government employee or relative appearing in a scheme is not automatically ineligible: compare the record with the scheme\'s eligibility conditions.';
