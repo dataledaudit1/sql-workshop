@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle SQL Workshop Portal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23c74634%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/codemirror.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">SQL</span><div><h1>SQL Workshop Portal</h1><small>Fictional government employee &amp; welfare data &middot; Oracle-style SQL in your browser</small></div></div>
+  <div class="hdr-right">
+    <span id="mode-badge" class="badge">SELECT-only</span>
+    <span id="who" class="who"></span>
+    <button id="btn-instructor" class="ghost">Instructor</button>
+    <button id="btn-reset" class="ghost" title="Clear history and reload a pristine copy of the data">Reset session</button>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <nav class="tabs" id="side-tabs">
+      <button data-tab="assignments" class="active">Assignments</button>
+      <button data-tab="tables">Tables</button>
+      <button data-tab="history">History</button>
+    </nav>
+    <section id="tab-assignments" class="tabpane active"></section>
+    <section id="tab-tables" class="tabpane"></section>
+    <section id="tab-history" class="tabpane"></section>
+  </aside>
+
+  <section class="work">
+    <div class="editor-wrap">
+      <textarea id="editor">SELECT * FROM employee_master
+FETCH FIRST 10 ROWS ONLY</textarea>
+    </div>
+    <div class="toolbar">
+      <button id="btn-run" class="primary">&#9654; Run Query <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+      <button id="btn-clear" class="ghost">Clear</button>
+      <button id="btn-csv" class="ghost" disabled>Download CSV</button>
+      <span id="status" class="status">Loading database&hellip;</span>
+    </div>
+    <div id="results" class="results"><p class="hint">Write a query above and press <b>Run Query</b>. Select part of the text to run only that part.</p></div>
+  </section>
+</main>
+
+<dialog id="dlg-name">
+  <form method="dialog" id="form-name">
+    <h2>Welcome to the SQL Workshop</h2>
+    <p>Enter your name. It labels your query history, which is saved only in <b>this browser</b>. This is not a secure login.</p>
+    <input id="inp-name" required maxlength="40" placeholder="Your name" autocomplete="name">
+    <button class="primary">Start</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-instructor">
+  <h2>Instructor tools</h2>
+  <p class="note">This site is static, so nothing on it is secret. Keep <code>instructor.db</code> and the answer-key <code>.sql</code> on your own computer and load them here: they never leave your browser.</p>
+  <label>Full database with ANOMALY_LOG (<code>instructor.db</code>)<input type="file" id="file-db" accept=".db,.sqlite"></label>
+  <label>Answer key (<code>06_assignment_solutions.sql</code>)<input type="file" id="file-key" accept=".sql,.txt"></label>
+  <label>Answer-key query <select id="sel-key" disabled><option>(load the answer key first)</option></select></label>
+  <label class="chk"><input type="checkbox" id="chk-write"> Practice mode: allow INSERT / UPDATE / DELETE (changes live in this browser tab only; Reset session undoes them)</label>
+  <div class="row"><button id="btn-key-insert" class="ghost" disabled>Put in editor</button><button id="btn-instructor-close" class="primary">Close</button></div>
+</dialog>
+
+<script src="vendor/codemirror.js"></script>
+<script src="vendor/cm-sql-mode.js"></script>
+<script src="vendor/sql-wasm.js"></script>
+<script src="oracle-shim.js"></script>
+<script src="assignments.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

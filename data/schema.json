@@ -1,0 +1,515 @@
+{
+ "as_of": "2026-12-31",
+ "seed": 20261218,
+ "tables": [
+  {
+   "name": "PERSON_MASTER",
+   "rows": 5000,
+   "columns": [
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "person_name",
+     "type": "VARCHAR2(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "dob",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "gender",
+     "type": "CHAR(1)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "address",
+     "type": "VARCHAR2(200)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR2(40)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "annual_family_income",
+     "type": "NUMBER(12)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "EMPLOYEE_MASTER",
+   "rows": 1000,
+   "columns": [
+    {
+     "name": "emp_uid",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "emp_id",
+     "type": "VARCHAR2(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "emp_name",
+     "type": "VARCHAR2(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "dob",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "department",
+     "type": "VARCHAR2(60)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "designation",
+     "type": "VARCHAR2(60)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "office_code",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "doj",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "emp_status",
+     "type": "VARCHAR2(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "SALARY_PAYMENT",
+   "rows": 23921,
+   "columns": [
+    {
+     "name": "payment_id",
+     "type": "NUMBER(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "emp_uid",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "employee_master.emp_uid"
+    },
+    {
+     "name": "pay_month",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "payment_type",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "gross_amount",
+     "type": "NUMBER(12,2)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "deduction",
+     "type": "NUMBER(12,2)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "net_amount",
+     "type": "NUMBER(12,2)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "credit_date",
+     "type": "DATE",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "payment_status",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "DEATH_REGISTER",
+   "rows": 100,
+   "columns": [
+    {
+     "name": "death_id",
+     "type": "NUMBER(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "date_of_death",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "registration_date",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "death_certificate_no",
+     "type": "VARCHAR2(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "FAMILY_MEMBER",
+   "rows": 2000,
+   "columns": [
+    {
+     "name": "family_id",
+     "type": "NUMBER(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "head_person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "emp_uid",
+     "type": "VARCHAR2(10)",
+     "nullable": true,
+     "pk": false,
+     "fk": "employee_master.emp_uid"
+    },
+    {
+     "name": "relation",
+     "type": "VARCHAR2(15)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR2(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "dob",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "relation_status",
+     "type": "VARCHAR2(15)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "SCHEME_MASTER",
+   "rows": 5,
+   "columns": [
+    {
+     "name": "scheme_id",
+     "type": "NUMBER(4)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "scheme_name",
+     "type": "VARCHAR2(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "scheme_type",
+     "type": "VARCHAR2(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "benefit_amount",
+     "type": "NUMBER(10,2)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "eligibility_criteria",
+     "type": "VARCHAR2(500)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "min_age",
+     "type": "NUMBER(3)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "max_age",
+     "type": "NUMBER(3)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "gender_required",
+     "type": "CHAR(1)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "max_annual_income",
+     "type": "NUMBER(12)",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "SCHEME_APPLICATION",
+   "rows": 3220,
+   "columns": [
+    {
+     "name": "application_id",
+     "type": "NUMBER(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "scheme_id",
+     "type": "NUMBER(4)",
+     "nullable": false,
+     "pk": false,
+     "fk": "scheme_master.scheme_id"
+    },
+    {
+     "name": "application_date",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "application_status",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "SCHEME_BENEFICIARY",
+   "rows": 3000,
+   "columns": [
+    {
+     "name": "beneficiary_id",
+     "type": "NUMBER(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "scheme_id",
+     "type": "NUMBER(4)",
+     "nullable": false,
+     "pk": false,
+     "fk": "scheme_master.scheme_id"
+    },
+    {
+     "name": "beneficiary_status",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "approval_date",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  },
+  {
+   "name": "SCHEME_PAYMENT",
+   "rows": 14986,
+   "columns": [
+    {
+     "name": "benefit_txn_id",
+     "type": "NUMBER(12)",
+     "nullable": false,
+     "pk": true,
+     "fk": null
+    },
+    {
+     "name": "person_uid",
+     "type": "VARCHAR2(12)",
+     "nullable": false,
+     "pk": false,
+     "fk": "person_master.person_uid"
+    },
+    {
+     "name": "scheme_id",
+     "type": "NUMBER(4)",
+     "nullable": false,
+     "pk": false,
+     "fk": "scheme_master.scheme_id"
+    },
+    {
+     "name": "benefit_month",
+     "type": "DATE",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "benefit_amount",
+     "type": "NUMBER(10,2)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "credit_date",
+     "type": "DATE",
+     "nullable": true,
+     "pk": false,
+     "fk": null
+    },
+    {
+     "name": "payment_status",
+     "type": "VARCHAR2(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": null
+    }
+   ]
+  }
+ ]
+}
